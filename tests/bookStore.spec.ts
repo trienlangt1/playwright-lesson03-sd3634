@@ -1,8 +1,8 @@
 import { test } from '../fixtures/pageFixtures';
+const userData = require('../test-data/userData.json');
 
 test.describe('DemoQA - Book Store', () => {
-
-  const searchKeywords = ['Design', 'design'];
+  const searchKeywords = userData.searchTerms;
 
   for (const keyword of searchKeywords) {
     test(`Scenario 2: Verify search for "${keyword}" returns valid results`, async ({ bookStorePage }) => {
@@ -11,5 +11,4 @@ test.describe('DemoQA - Book Store', () => {
       await bookStorePage.verifySearchResults(keyword);
     });
   }
-
 });

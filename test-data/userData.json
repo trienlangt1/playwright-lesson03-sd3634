@@ -1,0 +1,24 @@
+{
+  "searchTerms": [
+    "Design",
+    "design"
+  ],
+  "bookToDelete": "Git Pocket Guide",
+  "registrationForms": {
+    "fullData": {
+      "firstName": "Trien",
+      "lastName": "Lang",
+      "email": "trien.lang@mailinator.com",
+      "mobile": "0903934814",
+      "dob": "02 Jul 1992",
+      "subject": "Computer Science",
+      "address": "366 Pham Van Dong street, Hiep Binh Chanh ward, Thu Duc city"
+    },
+    "mandatoryOnly": {
+      "firstName": "Jordan",
+      "lastName": "Nguyen",
+      "email": "",
+      "mobile": "0903934814"
+    }
+  }
+}
