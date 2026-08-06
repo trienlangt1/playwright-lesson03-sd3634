@@ -137,26 +137,32 @@ export class FormPage {
     await expect(this.modalTitle).toHaveText('Thanks for submitting the form');
     await expect(this.modalBody).toBeVisible();
 
-    await expect(this.modalBody).toContainText(
-      `${formData.firstName} ${formData.lastName}`
-    );
+    const verifyModalRow = async (label: string, value: string) => {
+      await expect(
+        this.modalBody.locator('tr', {
+          hasText: label,
+        }),
+      ).toContainText(value);
+    };
+
+    await verifyModalRow('Student Name', `${formData.firstName} ${formData.lastName}`);
 
     if (formData.email) {
-      await expect(this.modalBody).toContainText(formData.email);
+      await verifyModalRow('Student Email', formData.email);
     }
 
-    await expect(this.modalBody).toContainText(formData.mobile);
+    await verifyModalRow('Mobile', formData.mobile);
 
     if (formData.dob) {
-      await expect(this.modalBody).toContainText(this.formatDobForModal(formData.dob));
+      await verifyModalRow('Date of Birth', this.formatDobForModal(formData.dob));
     }
 
     if (formData.subject) {
-      await expect(this.modalBody).toContainText(formData.subject);
+      await verifyModalRow('Subjects', formData.subject);
     }
 
     if (formData.address) {
-      await expect(this.modalBody).toContainText(formData.address);
+      await verifyModalRow('Address', formData.address);
     }
   }
 }
