@@ -4,7 +4,6 @@
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/
-.env
 
 # Environment variables
 .env
